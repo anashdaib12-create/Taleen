@@ -1,3 +1,4 @@
+@font-face{font-family:"Almarai";src:url(fonts/Almarai-ExtraBold.woff) format("woff");font-weight:800;font-display:swap}
 @font-face{font-family:"Lateef";src:url(fonts/Lateef-SemiBold.woff) format("woff");font-weight:600;font-display:swap}
 @font-face{font-family:"Lateef";src:url(fonts/Lateef-Bold.woff) format("woff");font-weight:700;font-display:swap}
 @font-face{font-family:"Tajawal";src:url(fonts/Tajawal-Light.woff) format("woff");font-weight:300;font-display:swap}
@@ -97,7 +98,7 @@ body.locked{overflow:hidden}
 .gate__card{position:relative;width:min(640px,100%);text-align:center;color:var(--ivory);padding:clamp(28px,5vw,52px) clamp(20px,4vw,48px);border-radius:28px;background:rgba(36,23,14,.38);border:1px solid rgba(251,247,239,.18);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);box-shadow:0 40px 90px -30px rgba(0,0,0,.6);animation:gateIn 1s var(--ease) both}
 .gate__card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(160deg,rgba(212,173,98,.6),transparent 40%,transparent 60%,rgba(11,93,59,.7));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
 .gate__logo{width:150px;margin:0 auto 14px;padding:12px 16px;background:var(--ivory);border-radius:18px;box-sizing:content-box}
-.gate h2{font-family:var(--display);font-weight:700;font-size:clamp(34px,5vw,50px);line-height:1.2;margin-bottom:8px}
+.gate h2{font-family:"Almarai",var(--display);font-weight:800;font-size:clamp(26px,3.8vw,38px);line-height:1.45;margin-bottom:10px}
 .gate p{opacity:.86;font-size:17px;margin-bottom:28px}
 .gate__opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .opt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:24px 14px 22px;border-radius:20px;background:rgba(251,247,239,.08);border:1px solid rgba(251,247,239,.2);transition:background .35s,transform .35s var(--ease),border-color .35s}
