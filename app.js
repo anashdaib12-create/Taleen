@@ -4,7 +4,7 @@
   const $ = (s, c = d) => c.querySelector(s), $$ = (s, c = d) => [...c.querySelectorAll(s)];
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const mobile = () => innerWidth < 760;
-  const LABEL = { riyadh: 'داخل الرياض', outside: 'خارج الرياض' };
+  const LABEL = { riyadh: 'تطبيقات التوصيل', outside: 'المتجر الإلكتروني' };
 
   /* ---------------- video helpers ---------------- */
   function srcFor(v) { return (mobile() && v.dataset.srcM) || v.dataset.src; }
@@ -12,6 +12,13 @@
   function play(v) { loadVid(v); const p = v.play(); if (p && p.catch) p.catch(() => {}); }
   const flagVid = $('.hero-flag'), prodVid = $('.hero-prod');
   loadVid(flagVid);
+
+  /* ---------------- ingredient videos: load and play only while on screen ---------------- */
+  const ingVids = $$('.ing__vid');
+  if (!RM && 'IntersectionObserver' in window) {
+    const vio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) play(e.target); else e.target.pause(); }), { rootMargin: '120px 0px' });
+    ingVids.forEach(v => vio.observe(v));
+  }
 
   /* ---------------- region ---------------- */
   function getRegion() { return root.dataset.region || null; }
@@ -23,7 +30,7 @@
   }
   function syncLabels() {
     const r = getRegion();
-    $$('[data-region-label]').forEach(el => el.textContent = r ? LABEL[r] : (el.closest('.region-pill') ? 'حدّد موقعك' : 'غير محدّد'));
+    $$('[data-region-label]').forEach(el => el.textContent = r ? LABEL[r] : (el.closest('.region-pill') ? 'طريقة الطلب' : 'غير محدّدة'));
     $$('.opt').forEach(b => b.setAttribute('aria-pressed', b.dataset.region === r ? 'true' : 'false'));
   }
   syncLabels();
