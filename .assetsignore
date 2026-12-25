@@ -1,0 +1,12 @@
+# ملفات لا تُنشر على الموقع (Cloudflare Workers static assets)
+.git
+.gitignore
+.assetsignore
+README.md
+*.md
+.env*
+*.log
+*.bak
+*.sql
+*.zip
+*.map

@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+*.log
+*.bak
+*.sql
+*.zip
+*.map
+*.pem
+*.key
+node_modules/
+.wrangler/
+.DS_Store
+SECURITY-REPORT.md
